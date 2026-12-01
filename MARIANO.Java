@@ -1,6 +1,6 @@
 import java.util.Random;
 
-public class MARIANO {
+public class mariano {
 
     public static void main(String[] args) {
 
@@ -61,3 +61,20 @@ public class MARIANO {
                 velocidadMarco = velocidadMarco * 0.25;
 
             }
+
+            // Distancia recorrida durante el dia
+            double recorrido = velocidadMarco * horasMarco;
+
+            distancia = distancia - recorrido;
+
+            System.out.println("Marco ha recorrido " + recorrido + " km");
+            System.out.println("Le quedan " + Math.max(0, distancia) + " km");
+            System.out.println("----------------------------------");
+
+        }
+
+        System.out.println("Marco ha terminado su viaje");
+        System.out.println("Numero de dias: " + dias);
+
+    }
+}
