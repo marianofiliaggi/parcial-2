@@ -62,19 +62,160 @@ public class mariano {
 
             }
 
-            // Distancia recorrida durante el dia
-            double recorrido = velocidadMarco * horasMarco;
 
-            distancia = distancia - recorrido;
+            // ==========================================
+            // 5. COMPORTAMIENTO DE AMEDIO
+            // ==========================================
 
-            System.out.println("Marco ha recorrido " + recorrido + " km");
-            System.out.println("Le quedan " + Math.max(0, distancia) + " km");
-            System.out.println("----------------------------------");
+            int cansancio = azar.nextInt(100) + 1;
+
+            if (cansancio <= 25) {
+
+                System.out.println("¡Amedio se ha cansado!");
+
+                velocidadMarco = velocidadMarco * 0.90;
+
+            }
+
+
+            int escape = azar.nextInt(100) + 1;
+
+            if (escape <= 15) {
+
+                System.out.println("¡He perdido tiempo buscando a Amedio!");
+
+                horasMarco = horasMarco - 2;
+
+            }
+
+
+            // ==========================================
+            // 6. CALCULO DEL AVANCE DE MARCO
+            // ==========================================
+
+            double avanceMarco = velocidadMarco * horasMarco;
+
+            System.out.printf(
+                "Avance %.2f horas a %.2f Km/h recorriendo %.2f Km%n",
+                horasMarco, velocidadMarco, avanceMarco
+            );
+
+
+            // ==========================================
+            // 7. VIAJE DE LA MADRE
+            // ==========================================
+
+            double velocidadMadre = 6 + azar.nextDouble() * 3;
+
+            double horasMadre = 6 + azar.nextDouble() * 3;
+
+            int climaMadre = azar.nextInt(100) + 1;
+
+            double avanceMadre;
+
+            if (climaMadre <= 60) {
+
+                System.out.println("A mama le ha hecho un buen dia");
+
+                avanceMadre = velocidadMadre * horasMadre;
+
+            } else if (climaMadre <= 90) {
+
+                System.out.println("A mama le ha llovido un poco");
+
+                velocidadMadre = velocidadMadre * 0.75;
+
+                avanceMadre = velocidadMadre * horasMadre;
+
+            } else {
+
+                System.out.println("¡A mama le ha llovido muchisimo!");
+
+                velocidadMadre = velocidadMadre * 0.50;
+
+                avanceMadre = velocidadMadre * horasMadre;
+
+            }
+
+
+            System.out.printf(
+                "Mama pudo avanzar %.2f horas a %.2f Km/h recorriendo %.2f Km%n",
+                horasMadre, velocidadMadre, avanceMadre
+            );
+
+
+            // ==========================================
+            // 8. ACTUALIZAMOS LA DISTANCIA
+            // ==========================================
+
+            distancia = distancia - avanceMarco - avanceMadre;
+
+
+            // ==========================================
+            // 9. EXTENSION 2: AYUDA A MARCO
+            // ==========================================
+
+            if (distancia > 0 && distancia < 50) {
+
+                int ayuda = azar.nextInt(100) + 1;
+
+                if (ayuda <= 50) {
+
+                    System.out.println(
+                        "¡A Marco le dicen que han visto a su mama!"
+                    );
+
+                    System.out.println("¡Marco rompe a correr!");
+
+                    avanceMarco = avanceMarco + 25;
+
+                    distancia = distancia - 25;
+
+                }
+
+            }
+
+
+            // ==========================================
+            // 10. MOSTRAMOS LA DISTANCIA FINAL DEL DIA
+            // ==========================================
+
+            if (distancia < 0) {
+
+                distancia = 0;
+
+            }
+
+            System.out.printf(
+                "Al final del dia %d la distancia entre Marco y su Madre es de %.2f Km%n",
+                dias, distancia
+            );
+
+            System.out.println(
+                "- - - - - - - - - - - - - - - - - - - - - - - -"
+            );
 
         }
 
-        System.out.println("Marco ha terminado su viaje");
-        System.out.println("Numero de dias: " + dias);
+
+        // ==========================================
+        // 11. FINAL DEL VIAJE
+        // ==========================================
+
+        System.out.println();
+
+        System.out.println(
+            "************************************************************"
+        );
+
+        System.out.println(
+            "Al final del dia " + dias + " Marco encuentra a su madre!!!"
+        );
+
+        System.out.println(
+            "************************************************************"
+        );
 
     }
+
 }
